@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, ActivityIndicator, Alert, TouchableOpacity, ScrollView } from 'react-native';
 import { rideService } from '../services/api';
 import { Ride } from '../types';
+import MapPreview from '../components/MapPreview';
 
 export default function RideTrackingScreen({ route, navigation }: any) {
   const { rideId } = route.params;
@@ -56,6 +57,13 @@ export default function RideTrackingScreen({ route, navigation }: any) {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
+      <View style={styles.mapContainer}>
+        <MapPreview 
+          pickup={{ lat: parseFloat(ride.pickup_latitude), lng: parseFloat(ride.pickup_longitude) }} 
+          drop={{ lat: parseFloat(ride.drop_latitude), lng: parseFloat(ride.drop_longitude) }} 
+        />
+      </View>
+
       <View style={styles.statusCard}>
         <Text style={styles.statusLabel}>Ride Status</Text>
         <Text style={[styles.statusValue, { color: getStatusColor(ride.status) }]}>
@@ -104,6 +112,14 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     padding: 20,
     backgroundColor: '#f8f9fa',
+  },
+  mapContainer: {
+    height: 250,
+    marginBottom: 20,
+    borderRadius: 15,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: '#ddd',
   },
   centered: {
     flex: 1,

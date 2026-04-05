@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TextInput, TouchableOpacity, StyleSheet, Alert, ActivityIndicator, ScrollView } from 'react-native';
 import { rideService } from '../services/api';
+import MapPreview from '../components/MapPreview';
 
 export default function RideBookingScreen({ navigation }: any) {
   const [pickup, setPickup] = useState({ lat: '20.0', lng: '73.0' });
@@ -46,6 +47,13 @@ export default function RideBookingScreen({ navigation }: any) {
 
   return (
     <ScrollView contentContainerStyle={styles.container}>
+      <View style={styles.mapContainer}>
+        <MapPreview 
+          pickup={pickup.lat && pickup.lng ? { lat: parseFloat(pickup.lat), lng: parseFloat(pickup.lng) } : null} 
+          drop={drop.lat && drop.lng ? { lat: parseFloat(drop.lat), lng: parseFloat(drop.lng) } : null} 
+        />
+      </View>
+
       <View style={styles.section}>
         <Text style={styles.label}>Pickup Location (Lat/Lng)</Text>
         <View style={styles.row}>
@@ -131,6 +139,14 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     padding: 20,
     backgroundColor: '#fff',
+  },
+  mapContainer: {
+    height: 320,
+    marginBottom: 20,
+    borderRadius: 15,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: '#eee',
   },
   section: {
     marginBottom: 20,
